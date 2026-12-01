@@ -31,8 +31,9 @@ static void testConst() {
   std::cout << "--- const int ---" << std::endl;
 
   const int numbers[] = {10, 20, 30};
+  const std::size_t length = sizeof(numbers) / sizeof(numbers[0]);
 
-  ::iter(numbers, 3, print<int>);
+  ::iter(numbers, length, print<int>);
   std::cout << std::endl;
 }
 
@@ -40,12 +41,13 @@ static void testString() {
   std::cout << "--- std::string ---" << std::endl;
 
   std::string words[] = {"hello", "world"};
+  const std::size_t length = sizeof(words) / sizeof(words[0]);
 
-  ::iter(words, 2, print<std::string>);
+  ::iter(words, length, print<std::string>);
   std::cout << std::endl;
 
-  ::iter(words, 2, shout);
-  ::iter(words, 2, print<std::string>);
+  ::iter(words, length, shout);
+  ::iter(words, length, print<std::string>);
   std::cout << std::endl;
 }
 
