@@ -17,8 +17,13 @@ Array<T>::Array(unsigned int n) : elements_(new T[n]()), size_(n) {}
 template <typename T>
 Array<T>::Array(const Array& copy)
     : elements_(new T[copy.size_]()), size_(copy.size_) {
-  for (unsigned int i = 0; i < size_; ++i) {
-    elements_[i] = copy.elements_[i];
+  try {
+    for (unsigned int i = 0; i < size_; ++i) {
+      elements_[i] = copy.elements_[i];
+    }
+  } catch (...) {
+    delete[] elements_;
+    throw;
   }
 }
 
@@ -26,8 +31,13 @@ template <typename T>
 Array<T>& Array<T>::operator=(const Array& copy) {
   if (this != &copy) {
     T* fresh = new T[copy.size_]();
-    for (unsigned int i = 0; i < copy.size_; ++i) {
-      fresh[i] = copy.elements_[i];
+    try {
+      for (unsigned int i = 0; i < copy.size_; ++i) {
+        fresh[i] = copy.elements_[i];
+      }
+    } catch (...) {
+      delete[] fresh;
+      throw;
     }
     delete[] elements_;
     elements_ = fresh;
